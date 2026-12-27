@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QAHub: design system</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Só a página de consulta. Nada daqui faz parte do design system. */
+  .doc { max-width: 1280px; margin: 0 auto; padding: var(--spacing-lg); }
+  .doc-head { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-md);
+    padding: var(--spacing-ms) var(--spacing-lg); border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface); }
+  .doc-head h1 { margin: 0; font: var(--heading-md); }
+  .doc-head nav { display: flex; flex-wrap: wrap; gap: var(--spacing-md); }
+  .doc-head nav a { color: var(--text-secondary); }
+  .doc section { margin-bottom: 48px; scroll-margin-top: 90px; }
+  .doc section > h2 { margin: 0 0 var(--spacing-md); font: var(--heading-lg); }
+  .doc h3.sub { margin: var(--spacing-lg) 0 var(--spacing-sm); font: var(--heading-sm); }
+  .ramp { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); overflow: hidden; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+  .ramp div { padding: var(--spacing-md) var(--spacing-sm); text-align: center; font: var(--body-sm-strong); }
+  .scroll { overflow-x: auto; }
+  .sem { width: 100%; border-collapse: collapse; }
+  .sem th, .sem td { padding: var(--spacing-sm) var(--spacing-md); border-bottom: 1px solid var(--border-subtle); text-align: left; white-space: nowrap; }
+  .sem th { color: var(--text-secondary); font: var(--label); }
+  .sw { display: inline-block; width: 20px; height: 20px; margin-right: var(--spacing-sm); border: 1px solid var(--border-default); border-radius: 4px; vertical-align: middle; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); }
+  .bar { height: 16px; background: var(--action-primary-bg); }
+  .dim { display: grid; grid-template-columns: 160px 60px 1fr; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs); }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--spacing-md); }
+  .icons div { display: grid; justify-items: center; gap: var(--spacing-xs); color: var(--text-secondary); font: var(--body-sm); }
+  .frame { overflow: auto; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--bg-canvas); }
+  .frame .shell { min-width: 1024px; }
+</style>
+</head>
+<body>
+<header class="doc-head">
+  <h1>QAHub: design system</h1>
+  <nav aria-label="Seções"><a href="#cores">Cores</a><a href="#semanticos">Semânticos</a><a href="#tipografia">Tipografia</a><a href="#medidas">Medidas</a><a href="#icones">Ícones</a><a href="#componentes">Componentes</a><a href="#tela">Tela</a></nav>
+  <button class="btn btn-secondary" id="tema" type="button"><span data-icon="moon"></span><span id="tema-txt">Tema escuro</span></button>
+</header>
+<main class="doc">
+  <section id="cores"><h2>Cores base</h2></section>
+  <section id="semanticos"><h2>Tokens semânticos</h2><div class="card scroll"><table class="sem"><thead><tr><th>Token</th><th>Light</th><th>Dark</th></tr></thead><tbody></tbody></table></div></section>
+  <section id="tipografia"><h2>Tipografia</h2></section>
+  <section id="medidas"><h2>Medidas</h2></section>
+  <section id="icones"><h2>Ícones</h2><div class="icons"></div></section>
+
+  <section id="componentes"><h2>Componentes</h2>
+    <h3 class="sub">Botões (padrão e hover)</h3>
+    <div class="card filters">
+      <button class="btn btn-action" type="button"><span data-icon="plus"></span>Novo Chamado</button>
+      <button class="btn btn-action is-hover" type="button"><span data-icon="plus"></span>Novo Chamado</button>
+      <button class="btn btn-secondary" type="button"><span data-icon="funnel"></span>Mais Filtros</button>
+      <button class="btn btn-secondary is-hover" type="button"><span data-icon="funnel"></span>Mais Filtros</button>
+      <button class="btn-icon" type="button" aria-label="Mais opções"><span data-icon="dots-three"></span></button>
+      <button class="btn-icon is-hover" type="button" aria-label="Mais opções"><span data-icon="dots-three"></span></button>
+    </div>
+    <h3 class="sub">Botão de risco (padrão, hover e carregando)</h3>
+    <div class="row"><button class="btn btn-danger" type="button">Inativar conta</button><button class="btn btn-danger is-hover" type="button">Inativar conta</button><button class="btn btn-danger" type="button" aria-busy="true"><span data-icon="circle-notch"></span>Inativando...</button></div>
+    <h3 class="sub">Botão carregando</h3>
+    <div class="row"><button class="btn btn-action" type="button" aria-busy="true"><span data-icon="circle-notch"></span>Entrando...</button></div>
+    <h3 class="sub">Campo de texto (padrão, erro e desabilitado)</h3>
+    <div class="card filters">
+      <div class="field"><label for="campo-senha">Senha</label><div class="control"><input id="campo-senha" type="password" placeholder="Digite sua senha"><button class="btn-icon" type="button" aria-label="Mostrar senha"><span data-icon="eye"></span></button></div></div>
+      <div class="field"><label for="campo-erro">E-mail</label><div class="control"><input id="campo-erro" type="email" value="ana.souza@" aria-invalid="true" aria-describedby="campo-erro-msg"></div><p class="message" id="campo-erro-msg">Digite um e-mail completo, como nome@empresa.com.</p></div>
+      <div class="field"><label for="campo-off">E-mail</label><div class="control"><input id="campo-off" type="email" value="ana.souza@empresa.com" disabled></div></div>
+    </div>
+    <h3 class="sub">Campo de leitura</h3>
+    <div class="row"><dl class="read-field"><dt>E-mail</dt><dd>ana.souza@empresa.com</dd></dl><dl class="read-field"><dt>Perfil</dt><dd><span class="badge" data-tone="info">QA</span></dd></dl></div>
+    <h3 class="sub">Aviso e link</h3>
+    <div class="row"><div class="alert"><span data-icon="x-circle"></span><span>E-mail ou senha incorretos. Confira os dados e tente novamente.</span></div><div class="alert" data-type="success"><span data-icon="check-circle"></span><span>Senha alterada. Entre com a nova senha.</span></div><div class="alert" data-type="warning"><span data-icon="warning"></span><span>Falta o Docker Compose. Sem ele, ninguém consegue testar os chamados deste projeto.</span></div><a class="link" href="#componentes">Esqueci minha senha</a></div>
+    <h3 class="sub">Regras da senha (pendente, cumprida e com erro)</h3>
+    <ul class="rules">
+      <li class="rule"><span class="empty" role="img" aria-label="Pendente:"></span>Pelo menos 8 caracteres</li>
+      <li class="rule" data-state="met"><span role="img" aria-label="Cumprida:" style="display:flex"><span data-icon="check-circle"></span></span>Pelo menos 2 números</li>
+      <li class="rule" data-state="error"><span role="img" aria-label="Não cumprida:" style="display:flex"><span data-icon="x-circle"></span></span>Pelo menos 2 símbolos</li>
+    </ul>
+    <h3 class="sub">Badges</h3>
+    <div class="row" id="badges"></div>
+    <h3 class="sub">Avatar</h3>
+    <div class="row"><span data-avatar></span><span data-avatar="md"></span><span data-avatar="lg"></span></div>
+    <h3 class="sub">Foto de perfil, área de arrastar (padrão, arrastando e com erro) e janela</h3>
+    <div class="cards">
+      <div class="photo-picker"><button class="pick" type="button"><span data-avatar="lg"></span><span class="camera"><span data-icon="camera"></span></span>Adicionar foto</button><span class="hint">Opcional</span></div>
+      <button class="dropzone" type="button"><span data-icon="upload-simple"></span><b>Arraste uma imagem ou clique para escolher</b><small>JPG ou PNG, até 5 MB</small></button>
+      <button class="dropzone" data-state="dragging" type="button"><span data-icon="upload-simple"></span><b>Solte a imagem aqui</b><small>JPG ou PNG, até 5 MB</small></button>
+      <div><button class="dropzone" data-state="error" type="button"><span data-icon="upload-simple"></span><b>Arraste uma imagem ou clique para escolher</b><small>JPG ou PNG, até 5 MB</small></button><p class="message">Formato não aceito. Envie uma imagem JPG ou PNG.</p></div>
+      <div class="dialog"><header><h3>Foto de perfil</h3><button class="btn-icon" type="button" aria-label="Fechar"><span data-icon="x"></span></button></header><div class="body"><button class="dropzone" type="button"><span data-icon="upload-simple"></span><b>Arraste ou clique para escolher</b><small>JPG ou PNG, até 5 MB</small></button></div><div class="form-actions"><button class="btn btn-secondary" type="button">Cancelar</button></div></div>
+    </div>
+    <h3 class="sub">Janela de confirmação</h3>
+    <div class="dialog"><header><h3>Inativar conta?</h3><button class="btn-icon" type="button" aria-label="Fechar"><span data-icon="x"></span></button></header><div class="body"><p><b>Ana Souza</b> não vai mais conseguir entrar no QAHub. Você pode reativar a conta depois.</p></div><div class="form-actions"><button class="btn btn-secondary" type="button">Não</button><button class="btn btn-danger" type="button">Sim, inativar</button></div></div>
+    <h3 class="sub">Card de acesso</h3>
+    <section class="card access" style="margin:0"><header><h3>Acesso</h3><span class="badge" data-tone="success">Ativo</span></header>
+      <div class="item"><div><b>Redefinir senha</b><small>Envia um e-mail para a pessoa criar uma senha nova.</small></div><button class="btn btn-secondary" type="button">Redefinir senha</button></div>
+      <div class="item"><div><b>Inativar conta</b><small>A pessoa deixa de entrar no QAHub.</small></div><button class="btn btn-danger" type="button">Inativar conta</button></div></section>
+    <h3 class="sub">Cartão de opção</h3>
+    <div class="cards">
+      <label class="radio-card"><input type="radio" name="perfil" checked><span class="marker"></span><span><b>QA</b><small>Executa e testa os chamados.</small></span></label>
+      <label class="radio-card"><input type="radio" name="perfil"><span class="marker"></span><span><b>Dev</b><small>Cadastra e libera chamados para teste.</small></span></label>
+      <label class="radio-card"><input type="radio" name="perfil"><span class="marker"></span><span><b>Admin</b><small>Também gerencia projetos e usuários.</small></span></label>
+    </div>
+    <h3 class="sub">Filtros</h3>
+    <div class="card filters">
+      <label class="search"><span data-icon="magnifying-glass"></span><input aria-label="Buscar chamado" placeholder="Busca por ID ou título..."></label>
+      <button class="select" type="button">Todos os projetos<span data-icon="caret-down"></span></button>
+      <button class="btn btn-secondary" type="button"><span data-icon="funnel"></span>Mais Filtros</button>
+    </div>
+    <h3 class="sub">Card de projeto e card de usuário</h3>
+    <div class="cards">
+      <article class="card project"><header><span class="mark"><span data-icon="folder"></span></span><span class="badge" data-tone="success">Ativo</span></header>
+        <h3>E-Commerce App</h3><p>Plataforma B2C para vendas de artigos online</p>
+        <footer><span><b>24</b> chamados</span><button type="button"><span data-icon="gear"></span>Configurar</button></footer></article>
+      <article class="card project"><header><span class="mark"><span data-icon="folder"></span></span><span class="badge" data-tone="neutral">Arquivado</span></header>
+        <h3>SaaS Platform</h3><p>Dashboard administrativo e painel de controle do cliente.</p>
+        <footer><span><b>18</b> chamados</span><button type="button"><span data-icon="gear"></span>Configurar</button></footer></article>
+      <article class="card user"><div class="who"><span data-avatar="md"></span><div><h3>Pessoa de Exemplo</h3><div class="mail" title="pessoa.com.email.bem.comprido@exemplo.com.br">pessoa.com.email.bem.comprido@exemplo.com.br</div></div></div>
+        <div class="tags"><span class="badge" data-tone="warning">Admin</span><span class="badge" data-tone="success">Ativo</span></div></article>
+    </div>
+    <h3 class="sub">Abas, com contador e com erro</h3>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Exemplo de abas"><button class="tab" type="button" role="tab" aria-selected="true">Dados gerais</button><button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1">Usuários <span class="count">12</span></button><button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1">Docker Compose <span role="img" aria-label="com erro" style="display:flex"><span data-icon="x-circle"></span></span></button></div>
+      <div style="padding:var(--spacing-lg)"><div class="field"><label for="campo-desc">Descrição <span class="optional">(opcional)</span></label><div class="control area"><textarea id="campo-desc" maxlength="160" aria-describedby="campo-desc-ajuda">Área em que o cliente acompanha pedidos, pagamentos e entregas.</textarea></div><div class="helper" id="campo-desc-ajuda"><span>Aparece no card do projeto.</span><span>62/160</span></div></div></div>
+    </div>
+    <h3 class="sub">Estado vazio</h3>
+    <div class="card"><div class="empty-state"><span class="mark"><span data-icon="users"></span></span><b>Nenhum usuário no projeto</b><p>Adicione os devs e os QAs deste projeto agora ou depois, em Configurar.</p><button class="btn btn-secondary" type="button"><span data-icon="plus"></span>Adicionar usuário</button></div></div>
+    <h3 class="sub">Lista de participantes e paginação</h3>
+    <div class="card table">
+      <div class="panel-head"><div><h3>Usuários do projeto</h3><p>Devs e QAs que participam deste projeto.</p></div><button class="btn btn-secondary" type="button"><span data-icon="plus"></span>Adicionar usuário</button></div>
+      <div role="table" aria-label="Usuários do projeto"><div class="tr th participant" role="row"><span role="columnheader">USUÁRIO</span><span role="columnheader">PERFIL</span><span role="columnheader">AÇÕES</span></div>
+        <div class="tr participant" role="row"><span class="person" role="cell"><span data-avatar></span><span><b>Ana Souza</b><small>ana.souza@empresa.com</small></span></span><span role="cell"><span class="badge" data-tone="info">QA</span></span><span class="actions" role="cell"><button class="btn-icon remove" type="button" aria-label="Remover Ana Souza"><span data-icon="trash"></span></button></span></div>
+        <div class="tr participant" role="row"><span class="person" role="cell"><span data-avatar></span><span><b>Bruno Lima</b><small>bruno.lima@empresa.com</small></span></span><span role="cell"><span class="badge" data-tone="neutral">Dev</span></span><span class="actions" role="cell"><button class="btn-icon remove" type="button" aria-label="Remover Bruno Lima"><span data-icon="trash"></span></button></span></div></div>
+      <div class="pagination"><span>1 a 5 de 12 usuários</span><nav aria-label="Páginas"><button class="btn-icon prev" type="button" aria-label="Página anterior" disabled><span data-icon="caret-down"></span></button><button class="btn-icon" type="button" aria-current="page" aria-label="Página 1">1</button><button class="btn-icon" type="button" aria-label="Página 2">2</button><button class="btn-icon" type="button" aria-label="Página 3">3</button><button class="btn-icon next" type="button" aria-label="Próxima página"><span data-icon="caret-down"></span></button></nav></div>
+    </div>
+    <div class="card pagination" style="margin-top:var(--spacing-md)"><span>1 a 4 de 4 projetos</span><nav aria-label="Páginas"><button class="btn-icon prev" type="button" aria-label="Página anterior" disabled><span data-icon="caret-down"></span></button><button class="btn-icon" type="button" aria-current="page" aria-label="Página 1">1</button><button class="btn-icon next" type="button" aria-label="Próxima página" disabled><span data-icon="caret-down"></span></button></nav></div>
+    <h3 class="sub">Adicionar usuário: resultados e selecionados</h3>
+    <div class="cards" style="align-items:start;padding-bottom:88px">
+      <div class="dialog add-user"><header><h3>Adicionar usuário</h3><button class="btn-icon" type="button" aria-label="Fechar"><span data-icon="x"></span></button></header>
+        <div class="body"><div class="field"><label for="busca-user">E-mail do usuário</label><div class="autocomplete"><div class="search"><span data-icon="magnifying-glass"></span><input id="busca-user" role="combobox" aria-expanded="true" aria-controls="opcoes-user" aria-activedescendant="op-2" value="mar" autocomplete="off"></div>
+          <ul class="options" id="opcoes-user" role="listbox" aria-label="Usuários encontrados"><li role="option" id="op-1" aria-disabled="true" aria-selected="false"><span class="person"><span data-avatar></span><span><b>Mariana Alves</b><small>mariana.alves@empresa.com</small></span></span><span class="note">Já está no projeto</span></li><li class="is-active" role="option" id="op-2" aria-selected="false"><span class="person"><span data-avatar></span><span><b>Marcos Pereira</b><small>marcos.pereira@empresa.com</small></span></span></li></ul></div></div></div>
+        <div class="form-actions"><button class="btn btn-secondary" type="button">Cancelar</button><button class="btn btn-action" type="button" disabled>Adicionar</button></div></div>
+      <div class="dialog add-user"><header><h3>Adicionar usuário</h3><button class="btn-icon" type="button" aria-label="Fechar"><span data-icon="x"></span></button></header>
+        <div class="body"><div class="field"><label for="busca-user-2">E-mail do usuário</label><div class="search"><span data-icon="magnifying-glass"></span><input id="busca-user-2" placeholder="Busque pelo e-mail"></div></div>
+          <ul class="selected-users"><li><span class="person"><span data-avatar></span><span><b>Marcos Pereira</b><small>marcos.pereira@empresa.com</small></span></span><button class="btn-icon" type="button" aria-label="Tirar Marcos Pereira"><span data-icon="x"></span></button></li></ul></div>
+        <div class="form-actions"><button class="btn btn-secondary" type="button">Cancelar</button><button class="btn btn-action" type="button">Adicionar 1 usuário</button></div></div>
+    </div>
+    <h3 class="sub">Docker Compose: arquivo, serviços e editor</h3>
+    <div style="display:grid;gap:var(--spacing-md)">
+      <div><fieldset class="segmented" aria-label="Como informar o Docker Compose"><label><input type="radio" name="modo-compose">Arquivo</label><label><input type="radio" name="modo-compose" checked>Texto</label></fieldset></div>
+      <div class="file-card"><span class="person"><span class="mark"><span data-icon="file-code"></span></span><span><b>docker-compose.yml</b><small>0,3 KB, 19 linhas</small></span></span><span class="end"><button class="btn btn-secondary" type="button">Trocar arquivo</button><button class="btn-icon remove" type="button" aria-label="Remover arquivo"><span data-icon="trash"></span></button></span></div>
+      <section class="services" style="margin:0"><header><b>2 serviços encontrados</b><small>Cada chamado troca só a imagem dos serviços que alterou. Os outros usam a versão daqui.</small></header><dl><div><dt>frontend</dt><dd>registry.empresa.com/loja/frontend:main</dd></div><div><dt>backend</dt><dd>registry.empresa.com/loja/backend:main</dd></div></dl></section>
+      <div class="code-editor" data-state="error"><div class="file"><span data-icon="file-code"></span>docker-compose.yml</div><div class="view" tabindex="0" role="group" aria-label="Exemplo do editor"><div class="lines" aria-hidden="true"><span>1</span><span>2</span><span class="bad">3</span><span class="bad">4</span><span>5</span><span>6</span></div><div class="sheet"><pre><span><i class="key">services</i>:</span><span>  <i class="key">frontend</i>:</span><span class="bad">    <i class="key">build</i>: <i class="string">./frontend</i></span><span class="bad">    <i class="key">privileged</i>: <i class="value">true</i></span><span>    <i class="key">ports</i>:</span><span>      - <i class="string">"8080:80"</i></span></pre></div></div></div>
+      <div class="alert"><span data-icon="x-circle"></span><div><b>O Docker Compose tem 2 problemas.</b><ul><li>Linha 3: “build” não funciona aqui. Use “image” com a imagem publicada pela pipeline.</li><li>Linha 4: “privileged” não é permitido.</li></ul><button class="link" type="button">Corrigir no texto</button></div></div>
+    </div>
+    <h3 class="sub">Pipeline: campo de copiar (visível e oculto) e últimos avisos</h3>
+    <div style="display:grid;gap:var(--spacing-lg)">
+      <div class="copy-field"><label class="label" for="campo-webhook">Endereço do webhook</label><div class="line"><div class="control"><input id="campo-webhook" type="text" readonly value="https://qahub.empresa.com/webhooks/projetos/p7x2k9m4"></div><button class="btn btn-secondary" type="button" aria-label="Copiar o endereço"><span data-icon="copy"></span>Copiar</button></div><p class="helper">Use o mesmo endereço e o mesmo segredo em todos os repositórios do projeto.</p></div>
+      <div class="copy-field"><span class="label">Segredo</span><div class="line"><div class="control hidden-value"><span aria-hidden="true">••••••••••••9f2c</span></div><button class="btn btn-secondary" type="button">Gerar outro</button></div><p class="helper">Gerado em 20/12/2026 por Carla Mendes. Por segurança, o QAHub não mostra o segredo de novo.</p></div>
+      <section class="notices" style="margin:0" aria-label="Últimos avisos da pipeline"><header>Últimos avisos</header><div role="table" aria-label="Últimos avisos"><div class="tr th notice" role="row"><span role="columnheader">CHAMADO</span><span role="columnheader">SERVIÇOS</span><span role="columnheader">RECEBIDO</span><span role="columnheader">RESULTADO</span></div>
+        <div class="tr notice" role="row"><span role="cell"><b>QA-236</b><small>feature/QA-236-login</small></span><span role="cell">api<small class="reason">Serviço fora do Docker Compose</small></span><span role="cell">Hoje, 15:02</span><span role="cell"><span class="badge" data-tone="error">Recusado</span></span></div>
+        <div class="tr notice" role="row"><span role="cell"><b>QA-234</b><small>feature/QA-234-cupom</small></span><span role="cell">frontend<small>commit 8c1f0ab</small></span><span role="cell">Hoje, 14:32</span><span role="cell"><span class="badge" data-tone="success">Aceito</span></span></div></div></section>
+    </div>
+    <h3 class="sub">Chamado: dados e serviços da rodada</h3>
+    <div style="display:grid;gap:var(--spacing-md)">
+      <div class="card"><dl class="facts"><div class="read-field"><dt>Status</dt><dd><span class="badge" data-tone="warning">Em preparação</span></dd></div><div class="read-field"><dt>Projeto</dt><dd>E-Commerce App</dd></div><div class="read-field"><dt>Autor</dt><dd>Bruno Lima</dd></div><div class="read-field"><dt>Responsável</dt><dd>Ninguém ainda</dd></div></dl></div>
+      <div class="card table"><div class="panel-head"><div><h3>Próxima rodada</h3><p>Chegou uma versão nova. O que não mudou continua com a imagem da rodada anterior.</p></div><button class="btn btn-action" type="button" aria-disabled="true">Liberar para teste</button></div>
+        <div role="table" aria-label="Serviços da próxima rodada"><div class="tr th service" role="row"><span role="columnheader">SERVIÇO</span><span role="columnheader">COMMIT E BRANCH</span><span role="columnheader">IMAGEM</span><span role="columnheader">RECEBIDO</span></div>
+          <div class="tr service" role="row"><span role="cell"><span class="name"><b>backend</b><span class="badge" data-tone="info">Versão nova</span></span></span><span role="cell"><b>e81b5f0</b><small title="feature/990984-checkout">feature/990984-checkout</small></span><span role="cell"><span class="cut" title="990984-e81b5f0">990984-e81b5f0</span><small title="registry.empresa.com/loja/backend">registry.empresa.com/loja/backend</small></span><span role="cell" class="when">Hoje, 16:05</span></div>
+          <div class="tr service" role="row"><span role="cell"><span class="name"><b>frontend</b></span><small>Sem mudança, da rodada 1</small></span><span role="cell"><b>7be04d8</b><small title="feature/990984-checkout">feature/990984-checkout</small></span><span role="cell"><span class="cut" title="990984-7be04d8">990984-7be04d8</span><small title="registry.empresa.com/loja/frontend">registry.empresa.com/loja/frontend</small></span><span role="cell" class="when">Hoje, 14:32</span></div>
+          <div class="tr service" role="row"><span role="cell"><span class="name"><b>relatorios</b></span><small data-tone="warning">Falta no Docker Compose</small></span><span role="cell"><b>5d20f7b</b><small title="feature/990984-checkout">feature/990984-checkout</small></span><span role="cell"><span class="cut" title="990984-5d20f7b">990984-5d20f7b</span><small title="registry.empresa.com/loja/relatorios">registry.empresa.com/loja/relatorios</small></span><span role="cell" class="when">Hoje, 14:32</span></div></div>
+        <p class="stable">O resto do sistema sobe na versão estável do projeto: <b>email, fila</b>.</p></div>
+      <div class="dialog"><header><h3>Liberar para teste?</h3><button class="btn-icon" type="button" aria-label="Fechar"><span data-icon="x"></span></button></header><div class="body"><p>O chamado entra na fila com estas versões:</p><dl class="versions"><div><dt>backend</dt><dd>a3f9c21</dd></div><div><dt>frontend</dt><dd>7be04d8</dd></div></dl><p>Um push depois disso não muda este teste. Ele fica guardado para a próxima rodada.</p></div><div class="form-actions"><button class="btn btn-secondary" type="button">Não</button><button class="btn btn-action" type="button">Sim, liberar</button></div></div>
+    </div>
+  </section>
+
+  <section id="tela"><h2>Exemplo de tela</h2>
+    <div class="frame" tabindex="0" aria-label="Exemplo do Dashboard"><div class="shell">
+      <aside class="sidebar"><div class="logo"><svg viewBox="24 16 32 32" aria-hidden="true"><path d="M50.67 33.33C50.67 40 46 43.33 40.45 45.27C40.16 45.37 39.85 45.36 39.56 45.25C34 43.33 29.33 40 29.33 33.33L29.33 24C29.33 23.65 29.47 23.31 29.72 23.06C29.97 22.81 30.31 22.67 30.67 22.67C33.33 22.67 36.67 21.07 38.99 19.04C39.27 18.8 39.63 18.67 40 18.67C40.37 18.67 40.73 18.8 41.01 19.04C43.35 21.08 46.67 22.67 49.33 22.67C49.69 22.67 50.03 22.81 50.28 23.06C50.53 23.31 50.67 23.65 50.67 24Z"/><path d="M36 32L38.67 34.67L44 29.33"/></svg>QAHub</div>
+        <nav class="menu" aria-label="Principal"><a href="#tela" aria-current="page"><span data-icon="layout"></span>Dashboard</a><a href="#tela"><span data-icon="folders"></span>Projetos</a><a href="#tela"><span data-icon="users"></span>Usuários</a></nav></aside>
+      <div>
+        <div class="topbar"><button class="btn-icon" type="button" aria-label="Alternar tema" data-toggle><span data-icon="moon"></span></button><button class="btn-icon" type="button" aria-label="Notificações"><span data-icon="bell"></span></button><span class="me"><span data-avatar></span>Pessoa E<span data-icon="caret-down"></span></span></div>
+        <div class="main">
+          <div class="page-header"><div><h2>Dashboard de Chamados</h2><p>Gerencie e acompanhe as execuções de testes.</p></div><button class="btn btn-action" type="button"><span data-icon="plus"></span>Novo Chamado</button></div>
+          <div class="card filters"><label class="search"><span data-icon="magnifying-glass"></span><input aria-label="Buscar chamado" placeholder="Busca por ID ou título..."></label><button class="select" type="button">Todos os projetos<span data-icon="caret-down"></span></button><button class="btn btn-secondary" type="button"><span data-icon="funnel"></span>Mais Filtros</button></div>
+          <div class="card table"><div role="table" aria-label="Chamados" id="tabela"></div><div class="pagination"><span>1 a 4 de 12 chamados</span><nav aria-label="Páginas"><button class="btn-icon prev" type="button" aria-label="Página anterior" disabled><span data-icon="caret-down"></span></button><button class="btn-icon" type="button" aria-current="page" aria-label="Página 1">1</button><button class="btn-icon" type="button" aria-label="Página 2">2</button><button class="btn-icon" type="button" aria-label="Página 3">3</button><button class="btn-icon next" type="button" aria-label="Próxima página"><span data-icon="caret-down"></span></button></nav></div></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+</main>
+<script src="preview-data.js"></script>
+<script>
+const { base, light, dark, icons } = window.QAHUB, $ = s => document.querySelector(s);
+const css = n => '--' + n.replaceAll('.', '-'), byName = Object.fromEntries(base.map(t => [t.name, t.value]));
+const add = (el, html) => el.insertAdjacentHTML('beforeend', html);
+const icon = n => `<svg class="icon" viewBox="${icons[n].viewBox}" aria-hidden="true"><path fill-rule="evenodd" d="${icons[n].d}"/></svg>`;
+
+const groups = {};
+base.filter(t => t.type === 'color').forEach(t => (groups[t.name.replace(/\.[^.]+$/, '')] ??= []).push(t));
+for (const [g, ts] of Object.entries(groups)) add($('#cores'), `<h3 class="sub">${g}</h3><div class="ramp">${ts.map(t => {
+  const k = t.name.split('.').pop(), escuro = k === 'overlay' || +k >= 700 || (g === 'neutral' && +k >= 500);
+  return `<div style="background:var(${css(t.name)});color:var(--neutral-${escuro ? 'white' : '900'})">${k}<br>${t.value}</div>`; }).join('')}</div>`);
+
+const cell = v => { const r = v.slice(1, -1); return `<td><span class="sw" style="background:${byName[r]}"></span>${r}</td>`; };
+light.forEach(t => add($('.sem tbody'), `<tr><td><code>${t.name}</code></td>${cell(t.value)}${cell(dark.find(d => d.name === t.name).value)}</tr>`));
+
+base.filter(t => t.type === 'typography').forEach(({ name, value: v }) =>
+  add($('#tipografia'), `<p style="font:var(${css(name)});margin:0 0 var(--spacing-ms)">${name}: ${v.fontFamily.split(',')[0].replaceAll("'", '')} ${parseInt(v.fontSize)}/${v.fontWeight}, altura de linha ${v.lineHeight}</p>`));
+base.filter(t => t.type === 'dimension').forEach(({ name, value }) =>
+  add($('#medidas'), `<div class="dim"><code>${name}</code><span>${value}</span>${name.startsWith('radius')
+    ? `<div style="width:64px;height:32px;background:var(--action-primary-bg);border-radius:${value}"></div>` : `<div class="bar" style="width:${value}"></div>`}</div>`));
+Object.keys(icons).forEach(n => add($('.icons'), `<div>${icon(n)}${n}</div>`));
+
+const tone = { 'Em preparação': 'warning', Pendente: 'neutral', 'Em andamento': 'info', Aprovado: 'success', Reprovado: 'error', Ativo: 'success', Inativo: 'neutral', Arquivado: 'neutral', Admin: 'warning', QA: 'info', Dev: 'neutral' };
+const badge = b => `<span class="badge" data-tone="${tone[b]}">${b}</span>`;
+Object.keys(tone).forEach(b => add($('#badges'), badge(b)));
+
+const act = (c, i, l) => `<button class="btn-icon ${c}" type="button" aria-label="${l}">${icon(i)}</button>`;
+const acoes = s => s === 'Pendente' || s === 'Em andamento'
+  ? (s === 'Pendente' ? act('run', 'play', 'Iniciar execução') : act('reject', 'stop', 'Parar execução')) + act('approve', 'check-circle', 'Aprovar') + act('reject', 'x-circle', 'Reprovar') + act('', 'dots-three', 'Mais opções') : '';
+add($('#tabela'), `<div class="tr th" role="row">${['ID', 'TÍTULO & PROJETO', 'STATUS', 'RESPONSÁVEL', 'AÇÕES'].map(h => `<span role="columnheader">${h}</span>`).join('')}</div>` +
+  ['Aprovado', 'Pendente', 'Em andamento', 'Reprovado'].map((s, i) => `<div class="tr" role="row"><span role="cell">#99098${i}</span><span role="cell">Testar novo fluxo de checkout<small>E-commerce App</small></span><span role="cell">${badge(s)}</span><span role="cell" class="who">João S.</span><span role="cell" class="actions">${acoes(s)}</span></div>`).join(''));
+
+document.querySelectorAll('[data-icon]').forEach(e => e.outerHTML = icon(e.dataset.icon));
+document.querySelectorAll('[data-avatar]').forEach(e => e.outerHTML = `<span class="avatar ${e.dataset.avatar}"><svg viewBox="6 6 20 20" aria-hidden="true"><path d="M21.83 23.5V21.83A3.33 3.33 0 0 0 18.5 18.5H13.5A3.33 3.33 0 0 0 10.17 21.83V23.5"/><circle cx="16" cy="11.83" r="3.33"/></svg></span>`);
+
+const alternar = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; $('#tema-txt').textContent = d.dataset.theme === 'dark' ? 'Tema claro' : 'Tema escuro'; };
+$('#tema').onclick = alternar; $('[data-toggle]').onclick = alternar;
+</script>
+</body>
+</html>
