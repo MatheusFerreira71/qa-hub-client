@@ -50,7 +50,7 @@ As fontes Inter e JetBrains Mono (só no Code Editor, token `code`) não estão 
 | Avatar | `.avatar`, `.avatar.md`, `.avatar.lg` | 32, 48 e 96 px. Aceita `img` no lugar do ícone |
 | Search Input | `.search` | Campo com ícone. Exige rótulo acessível |
 | Text Field | `.field` | Rótulo sempre visível. Erro: `aria-invalid="true"` no input e texto em `.message`. Aceita Icon Button à direita |
-| Alert | `.alert` | Error (padrão): erro do formulário inteiro, com `role="alert"` quando aparecer. Success: `data-type="success"`, com `role="status"`. Warning: `data-type="warning"`, para algo que falta mas não impede salvar, e para o efeito de uma ação dentro do Confirm Dialog |
+| Alert | `.alert` | Error (padrão): erro do formulário inteiro, com `role="alert"` quando aparecer. Success: `data-type="success"`, com `role="status"`. Warning: `data-type="warning"`, para algo que falta mas não impede salvar, e para o efeito de uma ação dentro do Confirm Dialog. Info: `data-type="info"`, com `role="status"`, para algo que está acontecendo e não pede ação, como "Ana Souza está testando este chamado." Pode ter título em `b`, Link, Copy Field e Thumbnails |
 | Compose Errors | `.alert` | Alert Error com título, uma linha por problema e o número da linha. No modo Arquivo, inclui o Link "Corrigir no texto" |
 | Read Field | `.read-field` | Rótulo e valor só para leitura, em texto ou Badge. Use no lugar de um campo desabilitado quando a pessoa não pode editar |
 | Password Rule | `.rules .rule` | Uma linha por regra da senha. Estados: Pending (sem atributo), Met e Error (`data-state`). O estado precisa de texto acessível, não só do ícone |
@@ -68,9 +68,9 @@ As fontes Inter e JetBrains Mono (só no Code Editor, token `code`) não estão 
 | Notice Header e Notice Line | `.notices`, `.tr.notice` | Últimos 5 avisos da pipeline: chamado, serviços, recebido e resultado. Recusado mostra o motivo em `.reason`. Aviso sem assinatura válida aparece como "Não identificado", sem nenhum dado que veio nele |
 | Services Card | `.services` | Serviços e imagens lidos do Docker Compose |
 | Code Editor | `.code-editor` | Texto colorido com um `textarea` transparente por cima. Linhas com problema em `.bad`. Tab recua a linha; Esc e depois Tab saem do editor |
-| Radio Card | `.radio-card` | Escolha entre poucas opções, como o perfil. Use `fieldset` e `legend` no grupo |
+| Radio Card | `.radio-card` | Escolha entre poucas opções, como o perfil. Use `fieldset` e `legend` no grupo. Para escolher o resultado do teste, `data-tone` com `success`, `error` ou `warning` pinta a opção marcada com a cor do resultado. Opção que não vale agora fica com `disabled`, e a descrição diz o motivo |
 | Photo Picker | `.photo-picker` | Foto com selo de câmera. Empty: "Adicionar foto". Filled: "Trocar foto" e Link "Remover foto" |
-| Dropzone | `.dropzone` | É um botão: aceita arrastar, clique e teclado. Estados em `data-state`: `dragging` e `error`, com o texto em `.message` |
+| Dropzone | `.dropzone` | É um botão: aceita arrastar, clique e teclado. Estados em `data-state`: `dragging` e `error`, com o texto em `.message`. Compact: `.compact`, com 104 px e sem ícone, para imagens dentro de uma janela |
 | Photo Dialog | `.dialog` | Use `<dialog>` com `showModal()`, que prende o foco e fecha com Esc. Fundo com `bg.overlay`. Botões em `.form-actions` |
 | Confirm Dialog | `.dialog` | Pergunta no título e "Não" com o foco inicial. "Não", x e Esc só fecham. Durante o envio, a janela não fecha; o erro aparece dentro dela. Se a ação mexe em chamados ou testes de alguém, um Alert Warning acima do texto diz quantos |
 | Access Card | `.card .access` | Ações do Admin sobre a conta. Ativo: redefinir senha e inativar. Inativo: só reativar. Também mostra a situação do projeto: arquivar ou reativar |
@@ -80,6 +80,11 @@ As fontes Inter e JetBrains Mono (só no Code Editor, token `code`) não estão 
 | Table Header e Table Line | `.tr.th`, `.tr` | Compartilham a mesma grade |
 | Ticket Facts | `.card .facts` | Status, projeto, autor e responsável do chamado, em Read Fields |
 | Ticket Service Header e Ticket Service Line | `.tr.service` | Um serviço da rodada: nome, commit e branch, tag e endereço da imagem, recebido. Nome pode ter o Badge "Versão nova" ou o texto "Sem mudança, da rodada 1". Serviço que falta no arquivo leva "Falta no Docker Compose", com `data-tone="warning"` no `small`. Textos cortados têm o valor inteiro no `title`. O rodapé `.stable` lista o que sobe na versão estável |
+| Run Card | `.card .run` | O sistema na máquina de quem testa. Título com Badge, frase curta e botões em `.panel-head`, com `role="status"` no título. O motivo da falha fica em `.why`: Alert Error que diz se o serviço faz parte do chamado e, se houver, o Log Block. Só aparece para quem está testando |
+| Run Service Header e Run Service Line | `.tr.run-service` | Serviço, situação, endereço e o Link "Abrir", só com o serviço no ar. Situação em `.state`: cor em `data-tone` e ícone; `data-busy` gira o ícone. "Aguardando" não tem ícone. Serviço sem porta mostra "Sem endereço" |
+| Log Block | `.log` | Últimas linhas do serviço que falhou, em `code`. O `pre` rola e recebe foco pelo teclado. O log é texto não confiável: nunca o insira como HTML |
+| Result Dialog | `.dialog.result` | Registrar resultado: 560 px, três Radio Cards com tom e os campos da opção marcada. O corpo rola e o rodapé fica à vista. Sem sistema no ar, abre em Problema de ambiente com Aprovado bloqueado. Fechar antes de registrar mantém o que foi escrito. Durante o envio, tudo fica bloqueado; o erro aparece no topo da janela |
+| Thumbnails | `.thumbs` | Imagens do motivo, 112 x 72. Na janela, cada uma tem um Icon Button para remover. No chamado, cada uma é um botão `.open` que amplia. O `aria-label` diz o nome do arquivo |
 | Versions List | `.versions` | Serviço e commit de cada item da rodada, dentro do Confirm Dialog |
 | Sidebar e Menu Item | `.sidebar`, `.menu` | Item atual marcado com `aria-current="page"` |
 | Topbar | `.topbar` | Alternar tema, notificações e menu do usuário |
@@ -98,14 +103,19 @@ As fontes Inter e JetBrains Mono (só no Code Editor, token `code`) não estão 
 **Conexão da pipeline:** Não conectada e Pausada são `neutral`, Aguardando aviso é `info`, Conectada é `success` e Com problema é `error`.
 Nos avisos, Aceito é `success` e Recusado é `error`.
 
+**Execução:** Subindo é `info`, No ar é `success`, Com problema e Falhou são `error` e Fora do ar é `neutral`.
+
 ### Ações da linha da tabela
 
 | Execução | Ações visíveis |
 |---|---|
 | Em preparação, ou versão nova esperando liberação | "Conferir", só para Dev e Admin. O QA não vê ações |
-| Parada | Iniciar, aprovar, reprovar, mais opções |
-| Em execução | Parar, aprovar, reprovar, mais opções |
-| Nenhuma | Sem ações. É o caso de chamados aprovados e reprovados |
+| Parada | Iniciar, mais opções |
+| Em execução por quem está vendo | Parar, aprovar, reprovar, mais opções |
+| Nenhuma | Sem ações. É o caso de chamados aprovados e reprovados e do teste em andamento de outra pessoa |
+
+Aprovar e reprovar abrem o Result Dialog com a opção já marcada.
+Chamado que voltou por Problema de ambiente mostra o aviso em `.missing`, ao lado do projeto.
 
 O hover muda só o fundo da linha. Ele não indica execução.
 
@@ -114,6 +124,7 @@ O hover muda só o fundo da linha. Ele não indica execução.
 - Sidebar com 256 px fixos. O conteúdo ocupa o restante.
 - Tabela: ID 80, título flexível, status 124, responsável 108, ações 152.
 - Serviços do chamado: serviço flexível, commit 176, imagem flexível (1,5 vez o serviço), recebido 96.
+- Serviços do sistema em execução: serviço e situação flexíveis, endereço flexível (1,2 vez o serviço), abrir 88.
 - Avisos da pipeline: chamado flexível (1,2 vez os serviços), serviços flexível, recebido 132, resultado 100.
 - Participantes do projeto: usuário flexível, perfil 124, ações 80.
 - Cards: colunas de no mínimo 320 px, quantas couberem. São 3 em uma janela de 1440 e 2 em uma de 1024.
