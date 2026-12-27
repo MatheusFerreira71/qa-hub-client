@@ -227,7 +227,7 @@ button.link { padding: 0; border-width: 0 0 1px; background: none; cursor: point
 
 /* Copy Field: valor pronto para copiar, com o botão ao lado. Oculto: o valor vira texto em .hidden-value */
 .copy-field { display: grid; gap: var(--spacing-sm); max-width: 768px; min-width: 0; }
-.copy-field .label { font: var(--label); }
+.copy-field .label, .field > .label { font: var(--label); }
 .copy-field .line { display: flex; gap: var(--spacing-ms); }
 .copy-field .control { display: flex; flex: 1; align-items: center; min-width: 0; height: var(--size-control); padding: 0 var(--spacing-ms);
   border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-subtle); }
@@ -360,6 +360,63 @@ button.link { padding: 0; border-width: 0 0 1px; background: none; cursor: point
 .code-editor .comment, .code-editor .ghost { color: var(--text-secondary); }
 .code-editor textarea { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: var(--spacing-ms) var(--spacing-md); border: 0; outline: 0; overflow: hidden; resize: none;
   background: transparent; color: transparent; caret-color: var(--text-primary); font: inherit; white-space: pre; }
+
+/* Run Card: o sistema na máquina de quem testa */
+.run { overflow: hidden; }
+.run .panel-head > div:first-child { min-width: 0; flex: 1 1 320px; }
+.run .panel-head h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-ms); }
+.run .buttons { display: flex; flex-wrap: wrap; gap: var(--spacing-ms); }
+.run .buttons .btn { padding: 0 var(--spacing-md); }
+.run .why { display: grid; gap: var(--spacing-md); padding: 0 var(--spacing-lg) var(--spacing-lg); }
+.tr.run-service { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 88px; column-gap: var(--spacing-md); }
+.tr.run-service > * { min-width: 0; }
+.tr.run-service b { font: var(--body-md-strong); }
+.tr.run-service .address { overflow: hidden; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.tr.run-service .end { text-align: right; }
+.state { display: inline-flex; align-items: center; gap: var(--spacing-sm); color: var(--text-secondary); }
+.state .icon { width: var(--size-icon-sm); height: var(--size-icon-sm); color: inherit; }
+.state[data-tone="success"] { color: var(--status-success-text); }
+.state[data-tone="info"] { color: var(--status-info-text); }
+.state[data-tone="error"] { color: var(--status-error-text); }
+.state[data-busy] .icon { animation: girar 1s linear infinite; }
+
+/* Log Block: últimas linhas do serviço que falhou */
+.log { overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.log header { padding: var(--spacing-sm) var(--spacing-md); border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); font: var(--body-sm); }
+.log pre { margin: 0; padding: var(--spacing-ms) var(--spacing-md); overflow: auto; background: var(--bg-subtle); font: var(--code); }
+
+/* Result Dialog: a janela rola por dentro, e o rodapé fica sempre à vista */
+.dialog.result { width: 560px; max-height: calc(100vh - 48px); }
+.dialog.result[open], div.dialog.result { display: flex; flex-direction: column; }
+.dialog.result .body { gap: var(--spacing-md); overflow: auto; }
+.dialog.result .body .alert { margin-bottom: 0; }
+.dialog.result fieldset { display: grid; gap: var(--spacing-sm); min-width: 0; margin: 0; padding: 0; border: 0; }
+.dialog.result .message { margin: 0; color: var(--status-error-text); font: var(--body-sm); }
+.dialog.result .form-actions { flex: none; }
+.radio-card:has(:disabled) { opacity: .6; }
+.radio-card:has(:disabled):hover { background: var(--bg-surface); }
+.dropzone.compact { height: 104px; }
+
+/* Thumbnails: imagens do motivo */
+.thumbs { display: flex; flex-wrap: wrap; gap: var(--spacing-ms); margin: 0; padding: 0; list-style: none; }
+.thumbs li { position: relative; }
+.thumbs img { display: block; width: 112px; height: 72px; object-fit: cover; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+.thumbs .btn-icon { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); width: 24px; height: 24px; background: var(--bg-surface); }
+.thumbs .btn-icon .icon { width: 16px; height: 16px; }
+.alert .thumbs { margin-top: var(--spacing-ms); }
+.thumbs .open { display: block; padding: 0; border: 0; border-radius: var(--radius-md); background: none; cursor: pointer; }
+.alert .copy-field { margin-top: var(--spacing-ms); color: var(--text-primary); }
+
+/* Alert Info: algo que está acontecendo e não pede ação */
+.alert[data-type="info"] { border-color: var(--status-info-border); background: var(--status-info-bg); color: var(--status-info-text); }
+
+/* Radio Card com tom: o resultado escolhido usa a cor do próprio resultado */
+.radio-card[data-tone="error"]:has(:checked) { border-color: var(--status-error-text); background: var(--status-error-bg); }
+.radio-card[data-tone="warning"]:has(:checked) { border-color: var(--status-warning-text); background: var(--status-warning-bg); }
+.radio-card[data-tone="error"]:has(:checked) .marker { border-color: var(--status-error-text); }
+.radio-card[data-tone="warning"]:has(:checked) .marker { border-color: var(--status-warning-text); }
+.radio-card[data-tone="error"]:has(:checked) .marker::after { background: var(--status-error-text); }
+.radio-card[data-tone="warning"]:has(:checked) .marker::after { background: var(--status-warning-text); }
 
 /* Estrutura */
 .shell { display: grid; grid-template-columns: var(--size-sidebar) minmax(0, 1fr); min-height: 640px; }

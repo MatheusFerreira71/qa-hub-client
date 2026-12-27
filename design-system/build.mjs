@@ -48,6 +48,8 @@ const pairs = [
   ...['bg.canvas', 'bg.surface', 'bg.subtle', 'bg.hover'].flatMap(b => ['text.primary', 'text.secondary'].map(f => [f, b, 4.5])),
   ['text.placeholder', 'bg.subtle', 4.5], ['status.error.text', 'bg.surface', 4.5], ['action.primary.text', 'action.primary.bg', 4.5], ['action.primary.text', 'action.primary.hover', 4.5],
   ['nav.active.text', 'nav.active.bg', 4.5], ...['success', 'neutral', 'info', 'warning', 'error'].map(s => [`status.${s}.text`, `status.${s}.bg`, 4.5]),
+  // Descrição do Radio Card marcado
+  ...['nav.active.bg', 'status.error.bg', 'status.warning.bg'].map(b => ['text.secondary', b, 4.5]),
   // Cores do Code Editor. Nas linhas com erro, o verde fica em 4,49:1 no light, e o CSS usa text.primary nesse caso
   ...['info', 'success', 'warning'].map(s => [`status.${s}.text`, 'bg.subtle', 4.5]), ...['status.info.text', 'status.warning.text', 'text.primary'].map(f => [f, 'status.error.bg', 4.5]),
   ...['bg.surface', 'bg.hover'].flatMap(b => ['action.run', 'action.approve', 'action.reject', 'icon.default'].map(f => [f, b, 3])),
